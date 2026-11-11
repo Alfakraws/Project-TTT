@@ -15,6 +15,7 @@ public class TreatDrop : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             TradingSystem.Instance?.AdjustTreatType(treatType, 1);
+            TradingSystem.Instance?.UpdateCurrentQuantityTexts();
             Destroy(gameObject);
         }
     }
