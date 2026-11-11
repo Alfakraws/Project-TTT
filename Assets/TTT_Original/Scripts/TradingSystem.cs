@@ -209,7 +209,7 @@ public class TradingSystem : MonoBehaviour
         }
     }
 
-    private void AdjustTreatType(TreatType type, int quantity)
+    public void AdjustTreatType(TreatType type, int quantity)
     {
         switch (type)
         {

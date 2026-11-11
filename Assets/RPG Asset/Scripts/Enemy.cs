@@ -8,11 +8,11 @@ public class Enemy : Character
     public enum LostSightBehavior { StandStill, Patrol }
 
     [SerializeField] private string enemyType;
-    [SerializeField] private int experienceReward = 100;
+    //[SerializeField] private int experienceReward = 100;
 
-    [Header("Loot — สุ่มจำนวน Gold ที่ดรอปตอนตายในช่วง min-max")]
-    [SerializeField] private int minGoldDrop = 5;
-    [SerializeField] private int maxGoldDrop = 15;
+    //[Header("Loot — สุ่มจำนวน Gold ที่ดรอปตอนตายในช่วง min-max")]
+    //[SerializeField] private int minGoldDrop = 5;
+    //[SerializeField] private int maxGoldDrop = 15;
 
     [Header("AI Settings — ปรับต่างกันได้ทีละ Enemy/ทีละ prefab")]
     [SerializeField] private float visionRange = 6f;
@@ -23,9 +23,15 @@ public class Enemy : Character
     [SerializeField] private LostSightBehavior lostSightBehavior = LostSightBehavior.StandStill;
     [SerializeField] private Transform[] patrolPoints; // ใช้เฉพาะตอนเลือก Patrol
 
+    [Header("Treat Settings")]
+    [SerializeField] private int CandyCornAmount = 1;
+    [SerializeField] private int KickCatsAmount = 1;
+    [SerializeField] private int LJJCupsAmount = 1;
+    [SerializeField] private int BootsAmount = 1;
+
     private NavMeshAgent agent;
-    private Animator animator;
-    private Player player;
+    protected Animator animator;
+    protected Player player;
     private Vector3 spawnPosition;
     private EnemyState currentState;
 
@@ -43,11 +49,11 @@ public class Enemy : Character
         private set { enemyType = value; }
     }
 
-    public int ExperienceReward
-    {
-        get { return experienceReward; }
-        private set { experienceReward = value; }
-    }
+    //public int ExperienceReward
+    //{
+    //    get { return experienceReward; }
+    //    private set { experienceReward = value; }
+    //}
 
     private void Awake()
     {
@@ -131,11 +137,13 @@ public class Enemy : Character
     {
         if (attacker != null)
         {
-            GameManager.Instance?.GainExperience(ExperienceReward);
+            //GameManager.Instance?.GainExperience(ExperienceReward);
 
-            int goldDropped = Random.Range(minGoldDrop, maxGoldDrop + 1); // Random.Range(int,int) ไม่รวมค่า max จึง +1
-            GameManager.Instance?.AddGold(goldDropped);
-            Debug.Log($"{EnemyType} dropped {goldDropped} gold!");
+            //int goldDropped = Random.Range(minGoldDrop, maxGoldDrop + 1); // Random.Range(int,int) ไม่รวมค่า max จึง +1
+            //GameManager.Instance?.AddGold(goldDropped);
+            //Debug.Log($"{EnemyType} dropped {goldDropped} gold!");
+
+            // Add drop treats based on their respective drop chances
         }
         Debug.Log($"{EnemyType} has been defeated!");
         SetMovementState(-1);
