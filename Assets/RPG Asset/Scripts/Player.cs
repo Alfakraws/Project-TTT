@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Player : Character
@@ -23,6 +24,26 @@ public class Player : Character
     private GameObject equippedWeaponModel;
     private GameObject equippedShieldModel;
 
+    [Header("Ability Settings")]
+    [SerializeField] private float cooldownDuration = 5f;
+    [SerializeField] private float abilityDuration = 2f;
+    [SerializeField] private int energyCost;
+    [SerializeField] private GameObject abilityGameObject;
+
+    private float cooldownTimer;
+    private float abilityTimer;
+    private bool isAbilityActive;
+
+    private sealed class ActiveBuff
+    {
+        public statType TargetStat;
+        public int Amount;
+        public bool IsPermanent;
+        public float RemainingDuration;
+    }
+
+    private readonly List<ActiveBuff> activeBuffs = new List<ActiveBuff>();
+
     protected override void Start()
     {
         base.Start();
@@ -31,10 +52,40 @@ public class Player : Character
         animator = GetComponent<Animator>();
 
         // ตั้งค่า UI เลือดให้ตรงกับสถานะเริ่มต้นของ Player ตั้งแต่ตอนเข้าเกม (exp/level เริ่มต้นถูกตั้งค่าโดย GameManager เอง)
-        GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
+        Debug.Log($"HP is {Hp}/{MaxHp}");
+        GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
+
+        abilityGameObject.SetActive(false);
+        isAbilityActive = false;
     }
     void Update()
     {
+        UpdateBuffs();
+
+        // Ability cooldown
+        if (cooldownTimer > 0f)
+        {
+            cooldownTimer -= Time.deltaTime;
+        }
+
+        // Ability duration
+        if (isAbilityActive)
+        {
+            abilityTimer -= Time.deltaTime;
+
+            if (abilityTimer <= 0f)
+            {
+                abilityGameObject.SetActive(false);
+                isAbilityActive = false;
+            }
+        }
+
+        // Ability input
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            UseAbility();
+        }
+
         Vector3 currentVelocity = velocity;
         currentVelocity.y += gravity * Time.deltaTime;
         velocity = currentVelocity;
@@ -69,7 +120,7 @@ public class Player : Character
         {
             Interaction();
         }
-        if(Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0))
         {
             RaycastHit hit;
             if (Physics.Raycast(transform.position + transform.up * 0.8f, transform.forward, out hit, attackRange))
@@ -83,11 +134,13 @@ public class Player : Character
             }
         }
     }
+
     public void Movement(Vector3 moveDirection)
     {
         controller.Move(moveDirection * movementSpeed * Time.deltaTime);
         animator.SetFloat("MoveSpeed", moveDirection.magnitude);
     }
+
     public void Turn(Vector3 moveDirection)
     {
         if (moveDirection != Vector3.zero)
@@ -96,6 +149,7 @@ public class Player : Character
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
+
     public void Jump()
     {
         Vector3 currentVelocity = velocity;
@@ -103,6 +157,7 @@ public class Player : Character
         velocity = currentVelocity;
         animator.SetTrigger("Jump");
     }
+
     void Interaction()
     {
         RaycastHit hit;
@@ -177,7 +232,8 @@ public class Player : Character
     public override void TakeDamage(int damage, Character attacker)
     {
         base.TakeDamage(damage, attacker);
-        GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
+        Debug.Log("Player taken " + damage + " by " + attacker);
+        GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
         if (Hp > 0)
         {
             animator.SetTrigger("Hit");
@@ -191,6 +247,95 @@ public class Player : Character
     public override void Heal(int amount)
     {
         base.Heal(amount);
-        GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
+        GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
+    }
+
+    public void ReceiveBuff(statType targetStat, int buffAmount, bool isPermanent, float buffDuration)
+    {
+        if (buffAmount <= 0)
+        {
+            Debug.LogWarning("A buff must have a positive amount.");
+            return;
+        }
+
+        if (!isPermanent && buffDuration <= 0f)
+        {
+            Debug.LogWarning("A temporary buff must have a duration greater than zero.");
+            return;
+        }
+
+        ActiveBuff buff = new ActiveBuff
+        {
+            TargetStat = targetStat,
+            Amount = buffAmount,
+            IsPermanent = isPermanent,
+            RemainingDuration = buffDuration
+        };
+
+        ApplyBuffAmount(buff.TargetStat, buff.Amount);
+        activeBuffs.Add(buff);
+        Debug.Log($"{IdentityName} received a {(isPermanent ? "permanent" : $"{buffDuration:0.##} second")} {targetStat} buff (+{buffAmount}).");
+    }
+
+    private void UpdateBuffs()
+    {
+        for (int i = activeBuffs.Count - 1; i >= 0; i--)
+        {
+            ActiveBuff buff = activeBuffs[i];
+            if (buff.IsPermanent)
+            {
+                continue;
+            }
+
+            buff.RemainingDuration -= Time.deltaTime;
+            if (buff.RemainingDuration <= 0f)
+            {
+                ApplyBuffAmount(buff.TargetStat, -buff.Amount);
+                activeBuffs.RemoveAt(i);
+                Debug.Log($"{IdentityName}'s {buff.TargetStat} buff expired.");
+            }
+        }
+    }
+
+    private void ApplyBuffAmount(statType targetStat, int amount)
+    {
+        switch (targetStat)
+        {
+            case statType.maxHP:
+                MaxHp = Mathf.Max(1, MaxHp + amount);
+                Hp = Mathf.Min(Hp, MaxHp);
+                GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
+                break;
+            case statType.attack:
+                attackPoints += amount;
+                break;
+            case statType.defense:
+                defensePoints += amount;
+                break;
+        }
+    }
+
+    private void UseAbility()
+    {
+        // Check if ability is available
+        if (cooldownTimer > 0f || isAbilityActive)
+            return;
+
+        // Check energy
+        if (!GameManager.Instance.IsEnergyEnough(energyCost))
+            return;
+
+        // Consume energy
+        GameManager.Instance.ConsumeEnergy(energyCost);
+
+        // Activate ability
+        abilityGameObject.SetActive(true);
+        isAbilityActive = true;
+
+        // Start timers
+        abilityTimer = abilityDuration;
+        cooldownTimer = cooldownDuration;
+
+        Debug.Log("Ability activated!");
     }
 }

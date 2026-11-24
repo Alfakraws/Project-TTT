@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 // Singleton: มี instance เดียวในเกม ให้ Player/Enemy/ระบบอื่นเรียกอัปเดต UI ได้จาก GameManager.Instance
 // โดยไม่ต้องลาก reference ของ UI ไปส่งต่อกันไปมาระหว่าง object
@@ -7,31 +8,16 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [Header("Energy Settings")]
+    [SerializeField] private int currentEnergy;
+    [SerializeField] private int maxEnergy;
+
     [Header("Health UI")]
     [SerializeField] private Image healthFillImage; // ตั้ง Image Type = Filled ใน Inspector แล้วปรับ fillAmount (0-1) แทนการใช้ Slider
-    [SerializeField] private Text healthText;
-
-    [Header("Exp UI")]
-    [SerializeField] private Image expFillImage;
-    [SerializeField] private Text expText;
-
-    [Header("Level UI")]
-    [SerializeField] private Text levelText;
-
-    [Header("Gold UI")]
-    [SerializeField] private Text goldText;
-
-    // ระบบ Currency (Gold) ก็เป็นสถานะรวมของเกมเหมือน Exp/Level: enemy แค่ "ดรอป" ให้ ไม่ได้ถือเงินเป็นของตัวเอง
-    private int gold;
-    public int Gold => gold;
-
-    // ระบบ Exp/Level ของผู้เล่นย้ายมาอยู่ที่นี่: มันคือสถานะความก้าวหน้ารวมของเกม ไม่ใช่สถานะเฉพาะตัวของ Character แต่ละตัว
-    // (enemy ไม่มีเลเวลเป็นของตัวเอง มันแค่ "ให้" exp เวลาตาย) จึงเหมาะกับ Singleton ตัวเดียวที่ทุกคนเรียกเข้ามาได้ มากกว่าผูกไว้กับ Character
-    private int experiencePoints;
-    private int level = 1;
-
-    public int Level => level;
-    public int ExpToNextLevel => level * 100;
+    [SerializeField] private TextMeshProUGUI healthText;
+    [Header("Energy UI")]
+    [SerializeField] private Image energyFillImage;
+    [SerializeField] private TextMeshProUGUI energyText;
 
     private void Awake()
     {
@@ -46,39 +32,20 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        UpdateExpUI(experiencePoints, ExpToNextLevel);
-        UpdateLevelUI(level);
-        UpdateGoldUI(gold);
+        currentEnergy = maxEnergy;
+        UpdateEnergyUI(currentEnergy, maxEnergy);
     }
 
-    public void AddGold(int amount)
+    private void FixedUpdate()
     {
-        gold += amount;
-        Debug.Log($"Gained {amount} gold. Total: {gold}");
-        UpdateGoldUI(gold);
-    }
-
-    public void GainExperience(int exp)
-    {
-        experiencePoints += exp;
-        Debug.Log($"Player gained {exp} experience points.");
-        CheckLevelUp();
-        UpdateExpUI(experiencePoints, ExpToNextLevel);
-        UpdateLevelUI(level);
-    }
-
-    private void CheckLevelUp()
-    {
-        while (experiencePoints >= ExpToNextLevel)
-        {
-            experiencePoints -= ExpToNextLevel;
-            level++;
-            Debug.Log($"Leveled up to Level {level}!");
-        }
+        if (currentEnergy < maxEnergy)
+            currentEnergy += 1;
+        UpdateEnergyUI(currentEnergy, maxEnergy);
     }
 
     public void UpdateHealthUI(int currentHp, int maxHp)
     {
+        Debug.Log("Update Health Working");
         if (healthFillImage != null && maxHp > 0)
         {
             healthFillImage.fillAmount = (float)currentHp / maxHp;
@@ -89,31 +56,34 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void UpdateExpUI(int currentExp, int expToNextLevel)
+    public void UpdateEnergyUI(int currentEnergy, int maxEnergy)
     {
-        if (expFillImage != null && expToNextLevel > 0)
+        Debug.Log("Update Energy Working");
+        if (energyFillImage != null)
         {
-            expFillImage.fillAmount = (float)currentExp / expToNextLevel;
+            energyFillImage.fillAmount = (float)currentEnergy / maxEnergy;
         }
-        if (expText != null)
+        if (energyText != null)
         {
-            expText.text = $"{currentExp} / {expToNextLevel}";
+            energyText.text = $"{currentEnergy} / {maxEnergy}";
         }
     }
 
-    public void UpdateLevelUI(int level)
+    public bool IsEnergyEnough(int energyCost)
     {
-        if (levelText != null)
-        {
-            levelText.text = $"Lv. {level}";
-        }
+        if (energyCost <= currentEnergy)
+            return true;
+        else return false;
     }
 
-    public void UpdateGoldUI(int gold)
+    public void ConsumeEnergy(int energyCost)
     {
-        if (goldText != null)
+        if (IsEnergyEnough(energyCost))
         {
-            goldText.text = $"Gold: {gold}";
+            currentEnergy -= energyCost;
         }
+        else 
+            Debug.Log("Not enough energy");
+        UpdateEnergyUI(currentEnergy, maxEnergy);
     }
 }

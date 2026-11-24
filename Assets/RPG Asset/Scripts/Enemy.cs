@@ -29,11 +29,15 @@ public class Enemy : Character
     [SerializeField] private int LJJCupsAmount = 1;
     [SerializeField] private int BootsAmount = 1;
 
+    [Header("Hitbox Settings")]
+    public Collider attackHitbox;
+    private bool isPlayerinAttackRange;
+
     private NavMeshAgent agent;
     protected Animator animator;
     protected Player player;
     private Vector3 spawnPosition;
-    private EnemyState currentState;
+    protected EnemyState currentState;
 
     public NavMeshAgent Agent => agent;
     public Player Player => player;
@@ -66,10 +70,11 @@ public class Enemy : Character
     {
         base.Start();
         player = FindFirstObjectByType<Player>();
+        isPlayerinAttackRange = false;
         TransitionTo(CreateInitialState());
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         currentState.Tick(Time.deltaTime);
     }
@@ -109,6 +114,11 @@ public class Enemy : Character
         {
             animator.SetTrigger("Attack");
         }
+    }
+
+    public virtual void PerformActualAttack()
+    {
+        Debug.Log("PerformActualAttack works");
         Attack(player);
     }
 
@@ -117,8 +127,27 @@ public class Enemy : Character
         if (target != null)
         {
             int damage = attackPoints;
-            target.TakeDamage(damage, this);
-            Debug.Log($"{EnemyType} attacks {(target as Component)?.name} for {damage} damage!");
+            if (isPlayerinAttackRange)
+            {
+                target.TakeDamage(damage, this);
+                Debug.Log($"{EnemyType} attacks {(target as Component)?.name} for {damage} damage!");
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerinAttackRange = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerinAttackRange = false;
         }
     }
 

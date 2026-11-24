@@ -107,6 +107,7 @@ public class TradingSystem : MonoBehaviour
 
     void Start()
     {
+        buyQuantityInputField.text = 1.ToString();
         buyQuantityInputField.onEndEdit.AddListener(delegate { SetBuyQuantity(int.Parse(buyQuantityInputField.text)); });
         Debug.Log($"Buy quantity set to: {buyQuantity}");
         buyButton.onClick.AddListener(BuyTreat);
