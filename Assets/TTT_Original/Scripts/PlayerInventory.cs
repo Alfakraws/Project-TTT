@@ -12,10 +12,12 @@ public class Inventory : MonoBehaviour
 
     public IReadOnlyList<InventorySlot> Slots => slots;
     public int Capacity => capacity;
+    public static Inventory Instance { get; private set; }
 
     private void Awake()
     {
         player = GetComponent<Player>();
+        Instance = this;
 
         // Initialize empty slots.
         for (int i = slots.Count; i < capacity; i++)

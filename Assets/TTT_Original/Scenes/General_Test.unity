@@ -861,6 +861,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: -8, y: -5, z: -8, w: -5}
   m_Softness: {x: 0, y: 0}
+--- !u!1 &131277718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 131277720}
+  - component: {fileID: 131277719}
+  m_Layer: 0
+  m_Name: ShopTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &131277719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131277718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 750518e327cc2774488d4328b4a160f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthPotion: {fileID: 11400000, guid: 45f252f491332ee48946c850fea4e0c0, type: 2}
+  helmet1: {fileID: 11400000, guid: 0679d20d6c0c1764ba1347b4b4797de0, type: 2}
+  helmet2: {fileID: 11400000, guid: 0f520eff6df64c447b74a5cc000105f5, type: 2}
+--- !u!4 &131277720
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131277718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &162213978
 GameObject:
   m_ObjectHideFlags: 0
@@ -16530,7 +16577,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   capacity: 30
-  slots: []
+  slots:
+  - itemData: {fileID: 0}
+    quantity: 0
+  - itemData: {fileID: 11400000, guid: 0679d20d6c0c1764ba1347b4b4797de0, type: 2}
+    quantity: 1
+  - itemData: {fileID: 11400000, guid: 0f520eff6df64c447b74a5cc000105f5, type: 2}
+    quantity: 1
 --- !u!114 &7590554879766678180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17257,6 +17310,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 829445192}
   - {fileID: 924946750}
+  - {fileID: 131277720}
   - {fileID: 7069738677549240346}
   - {fileID: 381063995}
   - {fileID: 1229460503}

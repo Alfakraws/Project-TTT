@@ -12,10 +12,13 @@ public class EquipmentManager : MonoBehaviour
     public EquipmentSO Helmet => helmet;
     public EquipmentSO Chest => chest;
 
+    public static EquipmentManager Instance { get; private set; }
+
     private void Awake()
     {
         player = GetComponent<Player>();
         inventory = GetComponent<Inventory>();
+        Instance = this;
     }
 
     public bool Equip(EquipmentSO equipment)
