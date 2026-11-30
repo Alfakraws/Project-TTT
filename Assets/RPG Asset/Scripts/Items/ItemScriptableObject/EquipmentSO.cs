@@ -1,18 +1,30 @@
+
 using UnityEngine;
 
-public enum EquipSlot { Weapon, Shield }
+public enum EquipSlot
+{
+    Helmet,
+    Chest
+}
 
-[CreateAssetMenu(fileName = "NewEquipment", menuName = "Item System/Equipment")]
+[CreateAssetMenu(fileName = "NewEquipment",
+    menuName = "Item System/Equipment")]
 public class EquipmentSO : ItemSO
 {
     [Header("Equipment Settings")]
     public EquipSlot slot;
+
+    [Header("Stat Bonuses")]
+    public int bonusMaxHP;
     public int bonusAttack;
     public int bonusDefense;
-    public GameObject modelPrefab;
 
     public override void ApplyEffect(Player player)
     {
-        player.Equip(this);
+        EquipmentManager manager =
+            player.GetComponent<EquipmentManager>();
+
+        if (manager != null)
+            manager.Equip(this);
     }
 }

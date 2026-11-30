@@ -178,56 +178,56 @@ public class Player : Character
         Gizmos.DrawRay(transform.position + transform.up * 0.8f, transform.forward * interactRange);
     }
 
-    public void Equip(EquipmentSO equipment)
-    {
-        if (equipment == null) return;
+    //public void Equip(EquipmentSO equipment)
+    //{
+    //    if (equipment == null) return;
 
-        if (equipment.slot == EquipSlot.Weapon)
-        {
-            if (equippedWeapon != null)
-            {
-                // ถอด bonus ของเดิมออกก่อน ป้องกันสวมทับแล้วค่าพลังบวกซ้อนกันไม่รู้จบ
-                attackPoints -= equippedWeapon.bonusAttack;
-                defensePoints -= equippedWeapon.bonusDefense;
-            }
-            if (equippedWeaponModel != null)
-            {
-                Destroy(equippedWeaponModel);
-            }
+    //    if (equipment.slot == EquipSlot.Weapon)
+    //    {
+    //        if (equippedWeapon != null)
+    //        {
+    //            // ถอด bonus ของเดิมออกก่อน ป้องกันสวมทับแล้วค่าพลังบวกซ้อนกันไม่รู้จบ
+    //            attackPoints -= equippedWeapon.bonusAttack;
+    //            defensePoints -= equippedWeapon.bonusDefense;
+    //        }
+    //        if (equippedWeaponModel != null)
+    //        {
+    //            Destroy(equippedWeaponModel);
+    //        }
 
-            equippedWeapon = equipment;
-            equippedWeaponModel = SpawnModel(equipment.modelPrefab, weaponSocket);
-        }
-        else
-        {
-            if (equippedShield != null)
-            {
-                attackPoints -= equippedShield.bonusAttack;
-                defensePoints -= equippedShield.bonusDefense;
-            }
-            if (equippedShieldModel != null)
-            {
-                Destroy(equippedShieldModel);
-            }
+    //        equippedWeapon = equipment;
+    //        equippedWeaponModel = SpawnModel(equipment.modelPrefab, weaponSocket);
+    //    }
+    //    else
+    //    {
+    //        if (equippedShield != null)
+    //        {
+    //            attackPoints -= equippedShield.bonusAttack;
+    //            defensePoints -= equippedShield.bonusDefense;
+    //        }
+    //        if (equippedShieldModel != null)
+    //        {
+    //            Destroy(equippedShieldModel);
+    //        }
 
-            equippedShield = equipment;
-            equippedShieldModel = SpawnModel(equipment.modelPrefab, shieldSocket);
-        }
+    //        equippedShield = equipment;
+    //        equippedShieldModel = SpawnModel(equipment.modelPrefab, shieldSocket);
+    //    }
 
-        attackPoints += equipment.bonusAttack;
-        defensePoints += equipment.bonusDefense;
+    //    attackPoints += equipment.bonusAttack;
+    //    defensePoints += equipment.bonusDefense;
 
-        Debug.Log($"{IdentityName} equipped {equipment.itemName} (+{equipment.bonusAttack} ATK, +{equipment.bonusDefense} DEF).");
-    }
+    //    Debug.Log($"{IdentityName} equipped {equipment.itemName} (+{equipment.bonusAttack} ATK, +{equipment.bonusDefense} DEF).");
+    //}
 
-    private GameObject SpawnModel(GameObject modelPrefab, Transform socket)
-    {
-        if (modelPrefab == null || socket == null) return null;
+    //private GameObject SpawnModel(GameObject modelPrefab, Transform socket)
+    //{
+    //    if (modelPrefab == null || socket == null) return null;
 
-        GameObject model = Instantiate(modelPrefab, socket);
-        model.transform.SetLocalPositionAndRotation(Vector3.zero, modelPrefab.transform.localRotation);
-        return model;
-    }
+    //    GameObject model = Instantiate(modelPrefab, socket);
+    //    model.transform.SetLocalPositionAndRotation(Vector3.zero, modelPrefab.transform.localRotation);
+    //    return model;
+    //}
 
     public override void TakeDamage(int damage, Character attacker)
     {
@@ -337,5 +337,19 @@ public class Player : Character
         cooldownTimer = cooldownDuration;
 
         Debug.Log("Ability activated!");
+    }
+
+    public void ApplyEquipmentStats(
+    int maxHpBonus,
+    int attackBonus,
+    int defenseBonus)
+    {
+        MaxHp = Mathf.Max(1, MaxHp + maxHpBonus);
+        Hp = Mathf.Min(Hp, MaxHp);
+
+        attackPoints += attackBonus;
+        defensePoints += defenseBonus;
+
+        GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
     }
 }
