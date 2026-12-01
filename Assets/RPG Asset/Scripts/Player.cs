@@ -4,6 +4,8 @@ using UnityEngine;
 public class Player : Character
 {
     [SerializeField] private float attackRange = 2f;
+    [SerializeField] private float attackCooldown = 1f;
+    private float attackTimer;
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float rotationSpeed = 15f;
     [SerializeField] private float interactRange = 2f;
@@ -57,6 +59,7 @@ public class Player : Character
 
         abilityGameObject.SetActive(false);
         isAbilityActive = false;
+        attackTimer = 0f;
     }
     void Update()
     {
@@ -122,16 +125,27 @@ public class Player : Character
         }
         if (Input.GetMouseButtonDown(0))
         {
-            RaycastHit hit;
-            if (Physics.Raycast(transform.position + transform.up * 0.8f, transform.forward, out hit, attackRange))
+            if (cooldownTimer <= 0f)
             {
-                IDamageable target = hit.collider.GetComponent<IDamageable>();
-                if (target != null)
+                RaycastHit hit;
+                if (Physics.Raycast(transform.position + transform.up * 0.8f, transform.forward, out hit, attackRange))
                 {
-                    animator.SetTrigger("Attack");
-                    Attack(target);
+                    IDamageable target = hit.collider.GetComponent<IDamageable>();
+                    if (target != null)
+                    {
+                        animator.SetTrigger("Attack");
+                        Attack(target);
+                    }
                 }
             }
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (cooldownTimer > 0f)
+        {
+            cooldownTimer -= Time.fixedDeltaTime;
         }
     }
 
@@ -177,57 +191,6 @@ public class Player : Character
         Gizmos.color = Color.yellow;
         Gizmos.DrawRay(transform.position + transform.up * 0.8f, transform.forward * interactRange);
     }
-
-    //public void Equip(EquipmentSO equipment)
-    //{
-    //    if (equipment == null) return;
-
-    //    if (equipment.slot == EquipSlot.Weapon)
-    //    {
-    //        if (equippedWeapon != null)
-    //        {
-    //            // ถอด bonus ของเดิมออกก่อน ป้องกันสวมทับแล้วค่าพลังบวกซ้อนกันไม่รู้จบ
-    //            attackPoints -= equippedWeapon.bonusAttack;
-    //            defensePoints -= equippedWeapon.bonusDefense;
-    //        }
-    //        if (equippedWeaponModel != null)
-    //        {
-    //            Destroy(equippedWeaponModel);
-    //        }
-
-    //        equippedWeapon = equipment;
-    //        equippedWeaponModel = SpawnModel(equipment.modelPrefab, weaponSocket);
-    //    }
-    //    else
-    //    {
-    //        if (equippedShield != null)
-    //        {
-    //            attackPoints -= equippedShield.bonusAttack;
-    //            defensePoints -= equippedShield.bonusDefense;
-    //        }
-    //        if (equippedShieldModel != null)
-    //        {
-    //            Destroy(equippedShieldModel);
-    //        }
-
-    //        equippedShield = equipment;
-    //        equippedShieldModel = SpawnModel(equipment.modelPrefab, shieldSocket);
-    //    }
-
-    //    attackPoints += equipment.bonusAttack;
-    //    defensePoints += equipment.bonusDefense;
-
-    //    Debug.Log($"{IdentityName} equipped {equipment.itemName} (+{equipment.bonusAttack} ATK, +{equipment.bonusDefense} DEF).");
-    //}
-
-    //private GameObject SpawnModel(GameObject modelPrefab, Transform socket)
-    //{
-    //    if (modelPrefab == null || socket == null) return null;
-
-    //    GameObject model = Instantiate(modelPrefab, socket);
-    //    model.transform.SetLocalPositionAndRotation(Vector3.zero, modelPrefab.transform.localRotation);
-    //    return model;
-    //}
 
     public override void TakeDamage(int damage, Character attacker)
     {
@@ -351,5 +314,11 @@ public class Player : Character
         defensePoints += defenseBonus;
 
         GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
+    }
+
+    public override void Attack(IDamageable target)
+    {
+        base.Attack(target);
+        cooldownTimer = attackCooldown;
     }
 }
