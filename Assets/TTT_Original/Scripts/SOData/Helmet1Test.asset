@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Testy Kals
   icon: {fileID: 21300000, guid: 879c3d60e327a83458508f213d668694, type: 3}
-  description: Basic Helmet named after a the legendary loser.
+  description: Basic helmet named after a legendary loser.
   slot: 0
   bonusMaxHP: 10
   bonusAttack: 0

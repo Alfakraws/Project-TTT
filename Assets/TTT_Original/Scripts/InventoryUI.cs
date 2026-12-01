@@ -75,7 +75,11 @@ public class InventoryUI : MonoBehaviour
 
     [Header("Item Action")]
     [SerializeField] private Button actionButton;
-    [SerializeField] private TMP_Text actionButtonText;
+    [SerializeField] private TMP_Text actionButtonText; 
+    
+    [Header("Equipment UI")]
+    [SerializeField] private EquipmentSlotUI helmetSlotUI;
+    [SerializeField] private EquipmentSlotUI chestSlotUI;
 
     private readonly List<InventorySlotUI> slotUIs = new();
 
@@ -119,6 +123,12 @@ public class InventoryUI : MonoBehaviour
         {
             actionButton.onClick.AddListener(UseSelectedItem);
             actionButton.gameObject.SetActive(false);
+        }
+
+        if (equipmentManager != null)
+        {
+            helmetSlotUI.Initialize(equipmentManager, this);
+            chestSlotUI.Initialize(equipmentManager, this);
         }
 
         ClearSelectedItem();
@@ -221,6 +231,8 @@ public class InventoryUI : MonoBehaviour
             else
                 UpdateSelectedItemDetails(selected);
         }
+
+        RefreshEquipment();
     }
 
     // ==========================================
@@ -379,5 +391,17 @@ public class InventoryUI : MonoBehaviour
 
         if (actionButton != null)
             actionButton.onClick.RemoveListener(UseSelectedItem);
+    }
+
+    public void RefreshEquipment()
+    {
+        if (equipmentManager == null)
+            return;
+
+        if (helmetSlotUI != null)
+            helmetSlotUI.Refresh(equipmentManager.Helmet);
+
+        if (chestSlotUI != null)
+            chestSlotUI.Refresh(equipmentManager.Chest);
     }
 }
