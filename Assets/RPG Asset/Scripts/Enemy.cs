@@ -176,6 +176,7 @@ public class Enemy : Character
         }
         Debug.Log($"{EnemyType} has been defeated!");
         SetMovementState(-1);
+        MobDropManager.Instance?.DropCandys(transform, CandyCornAmount, KickCatsAmount, LJJCupsAmount, BootsAmount);
         agent.isStopped = true;
         Collider[] colliders = GetComponentsInChildren<Collider>();
         this.enabled = false; // Disable the enemy's script to prevent further actions
