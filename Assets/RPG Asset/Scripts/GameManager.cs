@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("Energy Settings")]
     [SerializeField] private int currentEnergy;
     [SerializeField] private int maxEnergy;
+    [SerializeField] private float energyRegenRate = 1f;
 
     [Header("Health UI")]
     [SerializeField] private Image healthFillImage; // ตั้ง Image Type = Filled ใน Inspector แล้วปรับ fillAmount (0-1) แทนการใช้ Slider
@@ -39,8 +40,10 @@ public class GameManager : MonoBehaviour
     private void FixedUpdate()
     {
         if (currentEnergy < maxEnergy)
-            currentEnergy += 1;
-        UpdateEnergyUI(currentEnergy, maxEnergy);
+        {
+            currentEnergy += Mathf.RoundToInt(energyRegenRate * Time.fixedDeltaTime);
+            UpdateEnergyUI(currentEnergy, maxEnergy);
+        }
     }
 
     public void UpdateHealthUI(int currentHp, int maxHp)
