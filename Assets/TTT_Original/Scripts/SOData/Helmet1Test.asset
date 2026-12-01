@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23a4fa75a20dc494585a9d2972c0ac31, type: 3}
-  m_Name: Helmet2Test
+  m_Name: Helmet1Test
   m_EditorClassIdentifier: 
-  itemName: Balls
-  icon: {fileID: 0}
-  description: 
+  itemName: Testy Kals
+  icon: {fileID: 21300000, guid: 879c3d60e327a83458508f213d668694, type: 3}
+  description: Basic Helmet named after a the legendary loser.
   slot: 0
-  bonusMaxHP: 500
+  bonusMaxHP: 10
   bonusAttack: 0
   bonusDefense: 0

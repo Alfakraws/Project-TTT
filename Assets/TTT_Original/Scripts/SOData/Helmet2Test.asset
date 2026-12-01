@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23a4fa75a20dc494585a9d2972c0ac31, type: 3}
-  m_Name: Helmet1Test
+  m_Name: Helmet2Test
   m_EditorClassIdentifier: 
-  itemName: Testy Kals
-  icon: {fileID: 0}
-  description: 
+  itemName: Balls
+  icon: {fileID: 21300000, guid: 8f956778ecea1b04f872742900506415, type: 3}
+  description: The pinnacle of helmets.
   slot: 0
-  bonusMaxHP: 10
+  bonusMaxHP: 500
   bonusAttack: 0
   bonusDefense: 0

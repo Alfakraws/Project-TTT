@@ -14,6 +14,8 @@ public class EquipmentManager : MonoBehaviour
 
     public static EquipmentManager Instance { get; private set; }
 
+    public event System.Action OnInventoryChanged;
+
     private void Awake()
     {
         player = GetComponent<Player>();

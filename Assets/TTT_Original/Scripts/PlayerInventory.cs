@@ -14,6 +14,8 @@ public class Inventory : MonoBehaviour
     public int Capacity => capacity;
     public static Inventory Instance { get; private set; }
 
+    public event System.Action OnInventoryChanged;
+
     private void Awake()
     {
         player = GetComponent<Player>();
@@ -99,6 +101,7 @@ public class Inventory : MonoBehaviour
             remaining -= amountToAdd;
         }
 
+        OnInventoryChanged?.Invoke();
         return true;
     }
 
@@ -117,6 +120,7 @@ public class Inventory : MonoBehaviour
         if (slot.quantity <= 0)
             slot.Clear();
 
+        OnInventoryChanged?.Invoke();
         return true;
     }
 

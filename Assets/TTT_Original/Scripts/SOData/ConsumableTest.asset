@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ConsumableTest
   m_EditorClassIdentifier: 
   itemName: Consumable Test Item
-  icon: {fileID: 0}
-  description: 
+  icon: {fileID: 21300000, guid: f6d13ba9be3d4b34596d8d057ef0779b, type: 3}
+  description: Gives 200 ATK buff for 12 seconds.
   buffName: Test Buff
   buffAmount: 200
   isPermanent: 0
-  buffDuration: 20
+  buffDuration: 12
   targetStat: 1

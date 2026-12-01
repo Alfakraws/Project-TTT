@@ -283,7 +283,7 @@ public class TradingSystem : MonoBehaviour
         kickCatsQuantityText.text = "x" + kickCatsCount.ToString();
         lJJCupsQuantityText.text = "x" + lJJCupsCount.ToString();
         bootsQuantityText.text = "x" + bootsCount.ToString();
-        InventorySystem.Instance?.UpdateCurrentQuantityTexts(candyCornCount, kickCatsCount, lJJCupsCount, bootsCount);
+        InventoryUI.Instance?.UpdateCurrentQuantityTexts(candyCornCount, kickCatsCount, lJJCupsCount, bootsCount);
     }
 
     private void UpdatePercentChangeRateText()
@@ -344,7 +344,7 @@ public class TradingSystem : MonoBehaviour
     private void UpdateSpooklesText()
     {
         spooklesValueText.text = "$" + spookles.ToString("F2");
-        InventorySystem.Instance?.UpdateSpooklesText(spookles);
+        InventoryUI.Instance?.UpdateSpooklesText(spookles);
     }
 
     public void OnHover(int index)
