@@ -393,4 +393,9 @@ public class TradingSystem : MonoBehaviour
     {
         operationsValueText.text = $"${GetTreatValue(selectedTreatType) * buyQuantity:F2}";
     }
+    public void AddSpookles(float amount)
+    {
+        spookles += amount;
+        UpdateSpooklesText();
+    }
 }

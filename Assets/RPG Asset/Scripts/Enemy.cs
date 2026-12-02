@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -33,6 +34,9 @@ public class Enemy : Character
     public Collider attackHitbox;
     private bool isPlayerinAttackRange;
 
+    [Header("Type of eneym for quest")]
+    public EnemyType typeOfEnemy;
+
     private NavMeshAgent agent;
     protected Animator animator;
     protected Player player;
@@ -52,6 +56,7 @@ public class Enemy : Character
         get { return enemyType; }
         private set { enemyType = value; }
     }
+    
 
     //public int ExperienceReward
     //{
@@ -177,6 +182,7 @@ public class Enemy : Character
         Debug.Log($"{EnemyType} has been defeated!");
         SetMovementState(-1);
         MobDropManager.Instance?.DropCandys(transform, CandyCornAmount, KickCatsAmount, LJJCupsAmount, BootsAmount);
+        QuestManager.Instance?.AddKill(typeOfEnemy);
         agent.isStopped = true;
         Collider[] colliders = GetComponentsInChildren<Collider>();
         this.enabled = false; // Disable the enemy's script to prevent further actions

@@ -214,6 +214,7 @@ MonoBehaviour:
   LJJCupsAmount: 0
   BootsAmount: 0
   attackHitbox: {fileID: 7571168803266472767}
+  typeOfEnemy: 3
 --- !u!135 &7571168803266472767
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -243,6 +243,7 @@ MonoBehaviour:
   LJJCupsAmount: 1
   BootsAmount: 1
   attackHitbox: {fileID: 0}
+  typeOfEnemy: 1
   projectilePrefab: {fileID: 5173910632923075572, guid: 777f70676f5ce3d42af739c7ed7ac0d5, type: 3}
   firePoint: {fileID: 9180055979044996552}
 --- !u!136 &7722374643269488062

@@ -60,4 +60,21 @@ public class ShopUi : MonoBehaviour
             isShopVisible = true;
         }
     }
+    public void CloseShop()
+    {
+        if (shopPanel == null)
+            return;
+
+        shopPanel.DOKill();
+
+        if (isShopVisible)
+        {
+            shopPanel.DOLocalMove(
+                shopHiddenPosition,
+                shopAnimationDuration
+            ).SetEase(Ease.InOutQuad);
+
+            isShopVisible = false;
+        }
+    }
 }

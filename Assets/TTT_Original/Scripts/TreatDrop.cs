@@ -16,6 +16,7 @@ public class TreatDrop : MonoBehaviour
         {
             TradingSystem.Instance?.AdjustTreatType(treatType, 1);
             TradingSystem.Instance?.UpdateCurrentQuantityTexts();
+            QuestManager.Instance?.AddCandy(treatType);
             Destroy(gameObject);
         }
     }

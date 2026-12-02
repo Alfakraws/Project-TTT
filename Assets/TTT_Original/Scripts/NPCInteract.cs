@@ -34,6 +34,7 @@ public class NPCInteract : MonoBehaviour
         {
             playerInRange = false;
             promptUI.SetActive(false);
+            ShopUi.Instance?.CloseShop();
         }
     }
 }
