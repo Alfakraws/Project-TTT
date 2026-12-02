@@ -203,12 +203,8 @@ MonoBehaviour:
   visionRange: 6
   attackRange: 1.5
   attackCooldown: 1.5
-  lostSightBehavior: 1
-  patrolPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  lostSightBehavior: 0
+  patrolPoints: []
   CandyCornAmount: 3
   KickCatsAmount: 0
   LJJCupsAmount: 0

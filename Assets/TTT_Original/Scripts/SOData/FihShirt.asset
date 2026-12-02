@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23a4fa75a20dc494585a9d2972c0ac31, type: 3}
-  m_Name: Helmet2Test
+  m_Name: FihShirt
   m_EditorClassIdentifier: 
-  itemName: Balls
-  icon: {fileID: 21300000, guid: 8f956778ecea1b04f872742900506415, type: 3}
-  description: The pinnacle of helmets.
-  slot: 0
-  bonusMaxHP: 500
+  itemName: Fih Shirt
+  icon: {fileID: 21300000, guid: 128ece7b1203b5442935ef70532a9275, type: 3}
+  description: 'Your favorite shirt. (You only have 1 shirt)
+
+
+    +1 Max HP'
+  slot: 1
+  bonusMaxHP: 1
   bonusAttack: 0
   bonusDefense: 0

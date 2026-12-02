@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class Player : Character
 {
+    [SerializeField] private float healthRegenRate = 1f;
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private float attackCooldown = 1f;
-    private float attackTimer;
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float rotationSpeed = 15f;
     [SerializeField] private float interactRange = 2f;
@@ -35,6 +35,7 @@ public class Player : Character
     private float cooldownTimer;
     private float abilityTimer;
     private bool isAbilityActive;
+    private float healthRegenAccumulator;
 
     private sealed class ActiveBuff
     {
@@ -59,7 +60,6 @@ public class Player : Character
 
         abilityGameObject.SetActive(false);
         isAbilityActive = false;
-        attackTimer = 0f;
     }
     void Update()
     {
@@ -86,7 +86,7 @@ public class Player : Character
         // Ability input
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            UseAbility();
+            //UseAbility();
         }
 
         Vector3 currentVelocity = velocity;
@@ -146,6 +146,24 @@ public class Player : Character
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.fixedDeltaTime;
+        }
+
+        if (Hp >= MaxHp)
+        {
+            healthRegenAccumulator = 0f;
+            return;
+        }
+
+        healthRegenAccumulator += healthRegenRate * Time.fixedDeltaTime;
+
+        if (healthRegenAccumulator >= 1f)
+        {
+            int healthToRestore = Mathf.FloorToInt(healthRegenAccumulator);
+
+            Hp = Mathf.Min(Hp + healthToRestore, MaxHp);
+            healthRegenAccumulator -= healthToRestore;
+
+            GameManager.Instance.UpdateHealthUI(Hp, MaxHp);
         }
     }
 

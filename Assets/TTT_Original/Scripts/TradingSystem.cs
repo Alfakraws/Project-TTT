@@ -17,7 +17,8 @@ public class TradingSystem : MonoBehaviour
 
     [Header("Currency")]
     [SerializeField] private float _spookles = 0f;
-    public float spookles { get { return _spookles; } private set { _spookles = value; } }
+    public float spookles { get { return _spookles; } set { _spookles = value; } }
+    public float Spookles => spookles;
     [SerializeField] private float _startingSpookles = 100f;
     public float startingSpookles { get { return _startingSpookles; } private set { _startingSpookles = value; } }
 

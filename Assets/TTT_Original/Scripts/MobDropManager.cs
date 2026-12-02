@@ -42,7 +42,7 @@ public class MobDropManager : MonoBehaviour
             if (Candydrop.TryGetComponent(out Rigidbody Rb))
             {
                 Vector2 CircleSize = Random.insideUnitCircle.normalized; // random direction, full length
-                Vector3 Direction = new Vector3(CircleSize.x, 0f, CircleSize.y);
+                Vector3 Direction = new Vector3(CircleSize.x, 0.2f, CircleSize.y);
                 Rb.AddForce(Direction * Random.Range(2f, 4f), ForceMode.Impulse);
             }
         }

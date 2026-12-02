@@ -14,7 +14,8 @@ public class EquipmentManager : MonoBehaviour
 
     public static EquipmentManager Instance { get; private set; }
 
-    public event System.Action OnInventoryChanged;
+    public event System.Action OnInventoryChanged; 
+    public SkillSO ActiveSkill => helmet != null ? helmet.grantedSkill : null;
 
     private void Awake()
     {

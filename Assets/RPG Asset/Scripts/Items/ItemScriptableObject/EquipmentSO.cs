@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public enum EquipSlot
@@ -18,6 +17,9 @@ public class EquipmentSO : ItemSO
     public int bonusMaxHP;
     public int bonusAttack;
     public int bonusDefense;
+
+    [Header("Granted Skill")]
+    public SkillSO grantedSkill;
 
     public override void ApplyEffect(Player player)
     {

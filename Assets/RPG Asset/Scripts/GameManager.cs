@@ -10,8 +10,10 @@ public class GameManager : MonoBehaviour
 
     [Header("Energy Settings")]
     [SerializeField] private int currentEnergy;
+    public int CurrentEnergy => currentEnergy;
     [SerializeField] private int maxEnergy;
     [SerializeField] private float energyRegenRate = 1f;
+    private float energyRegenAccumulator;
 
     [Header("Health UI")]
     [SerializeField] private Image healthFillImage; // ตั้ง Image Type = Filled ใน Inspector แล้วปรับ fillAmount (0-1) แทนการใช้ Slider
@@ -39,9 +41,21 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (currentEnergy < maxEnergy)
+        if (currentEnergy >= maxEnergy)
         {
-            currentEnergy += Mathf.RoundToInt(energyRegenRate * Time.fixedDeltaTime);
+            energyRegenAccumulator = 0f;
+            return;
+        }
+
+        energyRegenAccumulator += energyRegenRate * Time.fixedDeltaTime;
+
+        if (energyRegenAccumulator >= 1f)
+        {
+            int energyToRestore = Mathf.FloorToInt(energyRegenAccumulator);
+
+            currentEnergy = Mathf.Min(currentEnergy + energyToRestore, maxEnergy);
+            energyRegenAccumulator -= energyToRestore;
+
             UpdateEnergyUI(currentEnergy, maxEnergy);
         }
     }
@@ -88,5 +102,27 @@ public class GameManager : MonoBehaviour
         else 
             Debug.Log("Not enough energy");
         UpdateEnergyUI(currentEnergy, maxEnergy);
+    }
+
+    public bool TrySpendSpookles(float amount)
+    {
+        if (amount < 0 || TradingSystem.Instance.Spookles < amount)
+            return false;
+
+        TradingSystem.Instance.spookles -= amount;
+
+        InventoryUI.Instance?.UpdateSpooklesText(TradingSystem.Instance.Spookles);
+
+        return true;
+    }
+
+    public void AddSpookles(float amount)
+    {
+        if (amount <= 0)
+            return;
+
+        TradingSystem.Instance.spookles += amount;
+
+        InventoryUI.Instance?.UpdateSpooklesText(TradingSystem.Instance.Spookles);
     }
 }

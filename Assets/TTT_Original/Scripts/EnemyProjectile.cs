@@ -21,7 +21,19 @@ public class EnemyProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.transform.root == owner.transform.root)
+        // Destroy this projectile if it hits a barrier.
+        ProjectileBarrier barrier =
+            other.GetComponentInParent<ProjectileBarrier>();
+
+        if (barrier != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // Ignore the projectile's owner.
+        if (owner != null &&
+            other.transform.root == owner.transform.root)
             return;
 
         IDamageable target = other.GetComponentInParent<IDamageable>();

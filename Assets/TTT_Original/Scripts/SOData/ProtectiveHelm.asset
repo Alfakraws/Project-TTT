@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a4fa75a20dc494585a9d2972c0ac31, type: 3}
+  m_Name: ProtectiveHelm
+  m_EditorClassIdentifier: 
+  itemName: Advanced Protective Helm
+  icon: {fileID: 21300000, guid: 879c3d60e327a83458508f213d668694, type: 3}
+  description: 'High-tech helmet that allows the use of a protect skill
+
+
+    [Q]
+    Skill (60 Energy) - Activates a barrier that blocks enemy projectiles for 5 seconds.
+
+
+    DEF
+    +2'
+  slot: 0
+  bonusMaxHP: 0
+  bonusAttack: 0
+  bonusDefense: 2
+  grantedSkill: {fileID: 11400000, guid: 3ff25f7991dbd6e48b17f00870be3db3, type: 2}

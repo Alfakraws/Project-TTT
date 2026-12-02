@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 559526229745127030}
   - component: {fileID: 6219318213475550833}
   - component: {fileID: 2465815119150658694}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ProjectilePrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
